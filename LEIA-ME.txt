@@ -1,0 +1,27 @@
+# Racha — Conta & Amigos
+
+Aplicação web simples, responsiva e instalável como PWA.
+
+## Como testar no computador ou celular
+1. Extraia o ZIP.
+2. Abra `index.html` no navegador para testar os cálculos.
+3. A aplicação não exige cadastro, servidor ou banco de dados para funcionar.
+
+## Como instalar no celular como aplicativo
+Para que o navegador ofereça **Adicionar à tela inicial** e para ativar o modo offline PWA, publique estes arquivos em um endereço HTTPS (por exemplo, GitHub Pages).
+- Android/Chrome: abra o endereço HTTPS, toque no menu ⋮ e escolha **Instalar app** ou **Adicionar à tela inicial**.
+- iPhone/Safari: abra o endereço HTTPS, toque em Compartilhar e escolha **Adicionar à Tela de Início**.
+
+## Funcionalidades
+- Divisão igualitária: total da conta dividido pelo número de pessoas.
+- Divisão por consumo: informe nome e consumo de cada pessoa.
+- Taxa do garçom: sem taxa, 10%, 12% ou percentual personalizado.
+- Couvert artístico opcional, com valor por pessoa.
+- Resultado individual, compartilhamento e histórico local.
+
+## Privacidade e limites
+- Os cálculos são feitos no próprio aparelho.
+- O histórico fica no armazenamento local do navegador deste aparelho.
+- Não há cadastro, sincronização entre celulares nem pagamento PIX integrado.
+- No modo por consumo, a taxa do garçom é distribuída proporcionalmente ao valor consumido.
+- O couvert é somado como valor fixo por pessoa.

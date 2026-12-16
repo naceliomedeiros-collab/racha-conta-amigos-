@@ -1,0 +1,1054 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080D18">
+<meta name="description" content="Divida contas com amigos de forma simples e rápida.">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Racha - Conta & Amigos</title>
+
+<style>
+:root {
+  --bg: #080D18;
+  --panel: #111A2B;
+  --panel2: #172238;
+  --green: #B8F34A;
+  --purple: #9B7BFF;
+  --text: #F4F7FC;
+  --muted: #8995AA;
+  --red: #FF667A;
+  --border: rgba(255,255,255,.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at top right, #1c2440 0, transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+  padding: 22px 14px 40px;
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--green), #79C82A);
+  color: #101827;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.logo h1 {
+  font-size: 21px;
+  letter-spacing: -.6px;
+}
+
+.logo p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.status {
+  color: var(--green);
+  font-size: 11px;
+  background: rgba(184,243,74,.09);
+  padding: 8px 11px;
+  border-radius: 20px;
+}
+
+.intro {
+  margin-bottom: 20px;
+}
+
+.intro h2 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.card {
+  background: linear-gradient(145deg, #141F33, #101827);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 17px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.card-title h3 {
+  font-size: 15px;
+}
+
+.card-title small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+label {
+  display: block;
+  color: #AAB5C8;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+input, select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0A1220;
+  color: white;
+  padding: 14px;
+  font-size: 16px;
+  outline: none;
+  min-width: 0;
+}
+
+input:focus, select:focus {
+  border-color: var(--green);
+}
+
+.money-input {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--green);
+  padding: 17px;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 17px;
+}
+
+.tab {
+  background: #0A1220;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: rgba(184,243,74,.12);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.toggle-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-line strong {
+  font-size: 13px;
+}
+
+.toggle-line small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.switch {
+  width: 45px;
+  height: 25px;
+  appearance: none;
+  background: #344057;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.switch:checked {
+  background: var(--green);
+}
+
+.switch::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  background: white;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  transition: .2s;
+}
+
+.switch:checked::before {
+  left: 23px;
+  background: #14200B;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: 1fr 135px 38px;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.person input {
+  padding: 12px;
+  font-size: 14px;
+}
+
+.remove {
+  width: 38px;
+  height: 42px;
+  background: rgba(255,102,122,.10);
+  color: var(--red);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.btn {
+  border: none;
+  padding: 14px 17px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #15200B;
+}
+
+.btn-secondary {
+  background: rgba(155,123,255,.13);
+  color: #B9A6FF;
+  border: 1px solid rgba(155,123,255,.25);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-add {
+  background: #1C2940;
+  color: var(--green);
+  border: 1px dashed rgba(184,243,74,.4);
+  width: 100%;
+  margin-top: 7px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.result {
+  background: linear-gradient(140deg, #1D2C43, #141D30);
+  border: 1px solid rgba(184,243,74,.2);
+  border-radius: 20px;
+  padding: 21px;
+  margin-top: 17px;
+}
+
+.result-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.result-value {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--green);
+  margin: 8px 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.result-sub {
+  color: #AAB5C8;
+  font-size: 12px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.summary-item {
+  background: rgba(0,0,0,.18);
+  padding: 13px;
+  border-radius: 12px;
+}
+
+.summary-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.summary-item strong {
+  font-size: 16px;
+}
+
+.balance {
+  padding: 13px;
+  border-radius: 12px;
+  margin-top: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.balance.ok {
+  background: rgba(184,243,74,.10);
+  color: var(--green);
+}
+
+.balance.pending {
+  background: rgba(255,180,75,.10);
+  color: #FFCA78;
+}
+
+.balance.over {
+  background: rgba(255,102,122,.10);
+  color: var(--red);
+}
+
+.result-list {
+  margin-top: 15px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.result-person {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 13px;
+}
+
+.result-person strong {
+  color: var(--green);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.history-item {
+  background: #0B1424;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px;
+  margin-top: 10px;
+}
+
+.history-item strong {
+  font-size: 14px;
+}
+
+.history-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.history-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.history-actions button {
+  border: none;
+  color: var(--red);
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #66738A;
+  font-size: 11px;
+  padding: 15px 0;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 17px 12px 30px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .intro h2 {
+    font-size: 22px;
+  }
+
+  .person {
+    grid-template-columns: 1fr 105px 34px;
+    gap: 6px;
+  }
+
+  .remove {
+    width: 34px;
+  }
+
+  .result-value {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">÷</div>
+    <div>
+      <h1>Racha</h1>
+      <p>Conta & Amigos</p>
+    </div>
+  </div>
+  <div class="status">● Conta fácil</div>
+</header>
+
+<section class="intro">
+  <h2>Vamos dividir a conta?</h2>
+  <p>Organize os valores, adicione os amigos e descubra quanto cada um precisa pagar.</p>
+</section>
+
+<section class="card">
+  <div class="card-title">
+    <h3>💰 Valor da conta</h3>
+    <small>Valor em reais</small>
+  </div>
+
+  <div class="field">
+    <label for="total">VALOR TOTAL (R$)</label>
+    <input id="total" class="money-input" inputmode="decimal" placeholder="0,00" value="">
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-title">
+    <h3>Como deseja dividir?</h3>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-mode="equal">⚖️ Igualmente</button>
+    <button class="tab" data-mode="individual">👥 Por consumo</button>
+  </div>
+
+  <div id="equalSection">
+    <div class="field">
+      <label for="peopleCount">QUANTIDADE DE PESSOAS</label>
+      <input id="peopleCount" type="number" min="1" step="1" placeholder="Ex.: 4">
+    </div>
+    <p style="color:var(--muted);font-size:12px;line-height:1.5">
+      O valor total será dividido igualmente entre todas as pessoas.
+    </p>
+  </div>
+
+  <div id="individualSection" class="hidden">
+    <div class="card-title" style="margin-top:5px">
+      <h3>Participantes</h3>
+      <small>Informe quanto cada um consumiu</small>
+    </div>
+
+    <div id="peopleList"></div>
+
+    <button class="btn btn-add" id="addPerson">+ Adicionar pessoa</button>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-title">
+    <h3>🧾 Taxas adicionais</h3>
+  </div>
+
+  <div class="field">
+    <label for="fee">TAXA DO GARÇOM</label>
+    <select id="fee">
+      <option value="0">Sem taxa (0%)</option>
+      <option value="10">10%</option>
+      <option value="12">12%</option>
+      <option value="custom">Personalizada</option>
+    </select>
+  </div>
+
+  <div id="customFeeBox" class="field hidden">
+    <label for="customFee">PORCENTAGEM PERSONALIZADA (%)</label>
+    <input id="customFee" type="number" min="0" max="100" step="0.1" placeholder="Ex.: 8">
+  </div>
+
+  <div style="border-top:1px solid var(--border);padding-top:16px">
+    <div class="toggle-line">
+      <div>
+        <strong>Incluir couvert?</strong>
+        <small>Valor adicional por pessoa</small>
+      </div>
+      <input type="checkbox" class="switch" id="coverToggle">
+    </div>
+
+    <div id="coverBox" class="field hidden" style="margin-top:15px;margin-bottom:0">
+      <label for="cover">COUVERT POR PESSOA (R$)</label>
+      <input id="cover" inputmode="decimal" placeholder="0,00">
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-title">
+    <h3>📊 Resultado da divisão</h3>
+    <small>Atualização automática</small>
+  </div>
+
+  <div class="result">
+    <div class="result-label" id="mainResultLabel">Valor por pessoa</div>
+    <div class="result-value" id="mainResult">R$ 0,00</div>
+    <div class="result-sub" id="mainResultSub">Preencha os dados para calcular.</div>
+
+    <div class="summary">
+      <div class="summary-item">
+        <span>Subtotal</span>
+        <strong id="subtotal">R$ 0,00</strong>
+      </div>
+      <div class="summary-item">
+        <span>Taxas + couvert</span>
+        <strong id="extras">R$ 0,00</strong>
+      </div>
+      <div class="summary-item">
+        <span>Total com adicionais</span>
+        <strong id="grandTotal">R$ 0,00</strong>
+      </div>
+      <div class="summary-item">
+        <span>Participantes</span>
+        <strong id="participants">0</strong>
+      </div>
+    </div>
+
+    <div id="balance" class="balance ok">
+      Informe os valores para começar.
+    </div>
+
+    <div id="resultList" class="result-list hidden"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="saveButton">Salvar conta</button>
+    <button class="btn btn-secondary" id="shareButton">Compartilhar</button>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-title">
+    <h3>🕘 Histórico de contas</h3>
+    <small>Salvo neste aparelho</small>
+  </div>
+
+  <div id="historyList">
+    <p style="color:var(--muted);font-size:13px">Nenhuma conta salva ainda.</p>
+  </div>
+
+  <button class="btn btn-secondary btn-full" id="clearHistory" style="margin-top:14px">
+    Limpar histórico
+  </button>
+</section>
+
+<footer>
+  Racha – Conta & Amigos · Dividir ficou mais fácil.
+</footer>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let mode = "equal";
+let people = [];
+let lastCalculation = null;
+
+const money = value => {
+  return Number(value || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+};
+
+function parseMoney(value) {
+  if (typeof value === "number") return value;
+
+  let s = String(value || "").trim();
+  if (!s) return 0;
+
+  s = s.replace(/[^\d,.-]/g, "");
+
+  if (s.includes(",")) {
+    s = s.replace(/\./g, "").replace(",", ".");
+  }
+
+  const result = Number(s);
+  return Number.isFinite(result) ? Math.max(0, result) : 0;
+}
+
+function getFee() {
+  if ($("fee").value === "custom") {
+    return Math.max(0, Number($("customFee").value) || 0);
+  }
+
+  return Number($("fee").value) || 0;
+}
+
+function getPeopleCount() {
+  if (mode === "equal") {
+    return Math.max(0, Math.floor(Number($("peopleCount").value) || 0));
+  }
+
+  return people.length;
+}
+
+function renderPeople() {
+  const list = $("peopleList");
+  list.innerHTML = "";
+
+  people.forEach((person, index) => {
+    const row = document.createElement("div");
+    row.className = "person";
+
+    const name = document.createElement("input");
+    name.placeholder = "Nome";
+    name.value = person.name;
+    name.setAttribute("aria-label", "Nome da pessoa");
+
+    name.addEventListener("input", () => {
+      people[index].name = name.value;
+      calculate();
+    });
+
+    const amount = document.createElement("input");
+    amount.placeholder = "R$ 0,00";
+    amount.inputMode = "decimal";
+    amount.value = person.amount;
+    amount.setAttribute("aria-label", "Consumo em reais");
+
+    amount.addEventListener("input", () => {
+      people[index].amount = amount.value;
+      calculate();
+    });
+
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.title = "Remover pessoa";
+
+    remove.addEventListener("click", () => {
+      people.splice(index, 1);
+      renderPeople();
+      calculate();
+    });
+
+    row.append(name, amount, remove);
+    list.appendChild(row);
+  });
+}
+
+function calculate() {
+  const total = parseMoney($("total").value);
+  const feeRate = getFee();
+  const feeValue = total * feeRate / 100;
+
+  const count = getPeopleCount();
+  const coverEnabled = $("coverToggle").checked;
+  const coverValue = coverEnabled ? parseMoney($("cover").value) : 0;
+  const coverTotal = coverValue * count;
+
+  const extras = feeValue + coverTotal;
+  const grandTotal = total + extras;
+
+  let subtotalConsumed = 0;
+  let rows = [];
+
+  if (mode === "equal") {
+    const individual = count > 0 ? grandTotal / count : 0;
+
+    for (let i = 0; i < count; i++) {
+      rows.push({
+        name: "Pessoa " + (i + 1),
+        amount: individual
+      });
+    }
+
+    $("mainResultLabel").textContent = "Valor por pessoa";
+    $("mainResult").textContent = money(individual);
+    $("mainResultSub").textContent = count
+      ? count + " pessoas dividindo a conta."
+      : "Informe a quantidade de pessoas.";
+  } else {
+    people.forEach((person, index) => {
+      const amount = parseMoney(person.amount);
+      subtotalConsumed += amount;
+
+      rows.push({
+        name: person.name.trim() || "Pessoa " + (index + 1),
+        amount: amount + (count > 0 ? extras / count : 0)
+      });
+    });
+
+    $("mainResultLabel").textContent = "Valor total da conta";
+    $("mainResult").textContent = money(grandTotal);
+    $("mainResultSub").textContent = count
+      ? count + " participantes cadastrados."
+      : "Adicione os participantes.";
+  }
+
+  const balance = mode === "individual"
+    ? total - subtotalConsumed
+    : 0;
+
+  $("subtotal").textContent = money(total);
+  $("extras").textContent = money(extras);
+  $("grandTotal").textContent = money(grandTotal);
+  $("participants").textContent = count;
+
+  const balanceBox = $("balance");
+
+  if (mode === "equal") {
+    balanceBox.className = "balance ok";
+    balanceBox.textContent = count
+      ? "✓ Divisão igualitária calculada. Cada pessoa paga o mesmo valor."
+      : "Informe quantas pessoas vão dividir a conta.";
+  } else if (Math.abs(balance) < 0.005) {
+    balanceBox.className = "balance ok";
+    balanceBox.textContent = "✓ Conta fechada! O consumo informado corresponde ao valor total.";
+  } else if (balance > 0) {
+    balanceBox.className = "balance pending";
+    balanceBox.textContent = "Faltam " + money(balance) + " para fechar a conta.";
+  } else {
+    balanceBox.className = "balance over";
+    balanceBox.textContent = "Atenção! O consumo ultrapassou o total em " + money(Math.abs(balance)) + ".";
+  }
+
+  const resultList = $("resultList");
+
+  if (mode === "individual" && count > 0) {
+    resultList.classList.remove("hidden");
+    resultList.innerHTML = "<strong style='font-size:13px'>Resumo por pessoa</strong>";
+
+    rows.forEach(row => {
+      const line = document.createElement("div");
+      line.className = "result-person";
+
+      const name = document.createElement("span");
+      name.textContent = row.name;
+
+      const value = document.createElement("strong");
+      value.textContent = money(row.amount);
+
+      line.append(name, value);
+      resultList.appendChild(line);
+    });
+  } else {
+    resultList.classList.add("hidden");
+    resultList.innerHTML = "";
+  }
+
+  lastCalculation = {
+    mode,
+    total,
+    feeRate,
+    feeValue,
+    coverValue,
+    coverTotal,
+    extras,
+    grandTotal,
+    count,
+    rows,
+    balance
+  };
+}
+
+function setMode(newMode) {
+  mode = newMode;
+
+  document.querySelectorAll(".tab").forEach(button => {
+    button.classList.toggle("active", button.dataset.mode === mode);
+  });
+
+  $("equalSection").classList.toggle("hidden", mode !== "equal");
+  $("individualSection").classList.toggle("hidden", mode !== "individual");
+
+  calculate();
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => setMode(button.dataset.mode));
+});
+
+$("addPerson").addEventListener("click", () => {
+  people.push({ name: "", amount: "" });
+  renderPeople();
+  calculate();
+});
+
+$("fee").addEventListener("change", () => {
+  $("customFeeBox").classList.toggle("hidden", $("fee").value !== "custom");
+  calculate();
+});
+
+$("coverToggle").addEventListener("change", () => {
+  $("coverBox").classList.toggle("hidden", !$("coverToggle").checked);
+  calculate();
+});
+
+[
+  "total", "peopleCount", "customFee", "cover"
+].forEach(id => {
+  $(id).addEventListener("input", calculate);
+});
+
+function buildShareText() {
+  if (!lastCalculation) return "";
+
+  const c = lastCalculation;
+  const lines = [
+    "🧾 RACHA - CONTA & AMIGOS",
+    "",
+    "Total da conta: " + money(c.grandTotal),
+    "Valor original: " + money(c.total),
+    "Taxa do garçom: " + money(c.feeValue),
+    "Couvert: " + money(c.coverTotal),
+    "Participantes: " + c.count,
+    "",
+    "DIVISÃO:"
+  ];
+
+  c.rows.forEach(row => {
+    lines.push(row.name + ": " + money(row.amount));
+  });
+
+  if (c.mode === "individual") {
+    lines.push("");
+    lines.push(c.balance > 0.005
+      ? "Faltam: " + money(c.balance)
+      : c.balance < -0.005
+        ? "Excedente: " + money(Math.abs(c.balance))
+        : "Conta fechada!");
+  }
+
+  lines.push("");
+  lines.push("Calculado pelo Racha - Conta & Amigos.");
+
+  return lines.join("\n");
+}
+
+$("shareButton").addEventListener("click", async () => {
+  calculate();
+  const text = buildShareText();
+
+  if (!text) return;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Racha - Conta & Amigos",
+        text
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        alert("Não foi possível compartilhar.");
+      }
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("Resumo copiado! Agora você pode colar no WhatsApp.");
+    } catch {
+      prompt("Copie o resultado abaixo:", text);
+    }
+  }
+});
+
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem("racha_history") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory() {
+  calculate();
+
+  const c = lastCalculation;
+
+  if (!c || c.total <= 0 || c.count <= 0) {
+    alert("Preencha o valor total e os participantes antes de salvar.");
+    return;
+  }
+
+  if (c.mode === "individual" && Math.abs(c.balance) > 0.005) {
+    if (!confirm("A conta ainda não está fechada. Deseja salvar mesmo assim?")) {
+      return;
+    }
+  }
+
+  const history = getHistory();
+
+  history.unshift({
+    date: new Date().toLocaleString("pt-BR"),
+    total: c.grandTotal,
+    count: c.count,
+    mode: c.mode,
+    rows: c.rows
+  });
+
+  localStorage.setItem("racha_history", JSON.stringify(history.slice(0, 50)));
+  renderHistory();
+
+  alert("Conta salva com sucesso!");
+}
+
+function renderHistory() {
+  const history = getHistory();
+  const list = $("historyList");
+
+  list.innerHTML = "";
+
+  if (!history.length) {
+    list.innerHTML = "<p style='color:var(--muted);font-size:13px'>Nenhuma conta salva ainda.</p>";
+    return;
+  }
+
+  history.forEach((item, index) => {
+    const box = document.createElement("div");
+    box.className = "history-item";
+
+    const title = document.createElement("strong");
+    title.textContent = money(item.total);
+
+    const info = document.createElement("small");
+    info.textContent = item.date + " · " + item.count + " participantes";
+
+    const actions = document.createElement("div");
+    actions.className = "history-actions";
+
+    const remove = document.createElement("button");
+    remove.textContent = "Excluir";
+    remove.addEventListener("click", () => {
+      const updated = getHistory();
+      updated.splice(index, 1);
+      localStorage.setItem("racha_history", JSON.stringify(updated));
+      renderHistory();
+    });
+
+    actions.appendChild(remove);
+    box.append(title, info, actions);
+    list.appendChild(box);
+  });
+}
+
+$("saveButton").addEventListener("click", saveHistory);
+
+$("clearHistory").addEventListener("click", () => {
+  if (!getHistory().length) return;
+
+  if (confirm("Deseja apagar todo o histórico de contas?")) {
+    localStorage.removeItem("racha_history");
+    renderHistory();
+  }
+});
+
+renderPeople();
+renderHistory();
+calculate();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Erro ao registrar Service Worker:", error));
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,2 +1,2 @@
-# racha-conta-amigos-
-dividir
+# racha-conta-amigos
+Aplicativo para dividir contas.
